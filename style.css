@@ -1,0 +1,3015 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* =========================
+   SARA COLOUR PALETTE
+========================= */
+
+:root {
+    --forest: #263D30;
+    --olive: #526B50;
+    --sage: #A8B69A;
+    --beige: #D8CFB8;
+    --cream: #F3EFE4;
+    --white: #FAF9F4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cream);
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--forest);
+    text-decoration: none;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    position: relative;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--forest);
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: var(--olive);
+}
+
+.nav-links a:hover {
+    transform: translateY(-3px);
+}
+
+/* NAVIGATION ARROW */
+
+.nav-arrow {
+    background: var(--forest);
+    color: var(--cream);
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-arrow:hover {
+    transform: scale(1.12);
+}
+
+.extra-links {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: var(--white);
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #263d3020;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: 0.3s ease;
+}
+
+.extra-links.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 650px;
+    margin: 0 3%;
+    padding: 65px 8%;
+    background: linear-gradient(
+        120deg,
+        #D8CFB8,
+        #E8E4D6,
+        #BBC7AD
+    );
+    border-radius: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--olive);
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(100px, 15vw, 190px);
+    font-weight: 400;
+    letter-spacing: 8px;
+    line-height: 1;
+}
+
+.hero-content h2,
+.introduction h2,
+.philosophy h2,
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+.hero-content h2 {
+    font-size: clamp(25px, 3vw, 39px);
+    margin: 15px 0;
+}
+
+.hero-content h2 em,
+.introduction h2 em,
+.philosophy h2 em,
+.contact h2 em {
+    color: var(--olive);
+    font-weight: 400;
+}
+
+.hero-description {
+    max-width: 380px;
+    font-size: 13px;
+    line-height: 2;
+    color: #58634F;
+    margin: 20px 0 30px;
+}
+
+/* HERO BUTTON */
+
+.explore-btn,
+.contact-btn {
+    display: inline-flex;
+    gap: 35px;
+    align-items: center;
+    padding: 16px 23px;
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.35s ease;
+    box-shadow: 0 5px 15px #263d3020;
+}
+
+.explore-btn:hover,
+.contact-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 25px #263d3040;
+}
+
+/* =========================
+   PRODUCT JAR VISUAL
+========================= */
+
+.hero-visual {
+    min-height: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.visual-circle {
+    width: 350px;
+    height: 350px;
+    background: #526B5040;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.product-jar {
+    width: 205px;
+    height: 300px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(15px 20px 15px #263d3030);
+    transition: 0.5s ease;
+}
+
+.product-jar:hover {
+    transform: translateY(-15px) rotate(3deg) scale(1.06);
+}
+
+.jar-cap {
+    width: 145px;
+    height: 35px;
+    margin: auto;
+    background: var(--forest);
+    border-radius: 8px 8px 3px 3px;
+}
+
+.jar-body {
+    height: 260px;
+    background: linear-gradient(
+        100deg,
+        var(--cream),
+        #E0D9C6,
+        var(--cream)
+    );
+    border-radius: 25px 25px 35px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ffffff90;
+    gap: 12px;
+}
+
+.jar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    letter-spacing: 5px;
+}
+
+.jar-line {
+    width: 60%;
+    height: 1px;
+    background: var(--olive);
+}
+
+.jar-type {
+    font-size: 15px;
+    letter-spacing: 4px;
+}
+
+.jar-small {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 22px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--olive);
+}
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.introduction {
+    text-align: center;
+    padding: 130px 20px;
+}
+
+.introduction h2,
+.philosophy h2,
+.contact h2 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.3;
+}
+
+.intro-text {
+    max-width: 510px;
+    margin: 25px auto;
+    font-size: 14px;
+    line-height: 2;
+    color: #727769;
+}
+
+.text-link {
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 12px;
+    border-bottom: 1px solid var(--olive);
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    color: var(--olive);
+}
+
+/* =========================
+   PHILOSOPHY
+========================= */
+
+.philosophy {
+    background: #E4E5D7;
+    padding: 100px 9%;
+}
+
+.philosophy h2 {
+    margin-bottom: 55px;
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.philosophy-card {
+    background: var(--cream);
+    padding: 40px 30px;
+    min-height: 210px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #263d3008;
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.philosophy-card:hover {
+    transform: translateY(-12px) scale(1.025);
+    box-shadow: 0 18px 35px #263d3025;
+}
+
+.philosophy-card span {
+    font-size: 11px;
+    color: var(--olive);
+}
+
+.philosophy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 25px 0 12px;
+}
+
+.philosophy-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #777A6B;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact {
+    text-align: center;
+    padding: 120px 20px 85px;
+}
+
+.contact > p:not(.eyebrow) {
+    color: #777A6B;
+    font-size: 13px;
+    margin: 25px auto;
+    line-height: 2;
+}
+
+/* SOCIAL ICON ROW */
+
+.social-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin: 75px auto 20px;
+}
+
+.social-item {
+    position: relative;
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #E4E5D7;
+    color: var(--forest);
+
+    border: 1px solid #526B5020;
+    border-radius: 50%;
+
+    text-decoration: none;
+    font-size: 19px;
+
+    transition: all 0.35s ease;
+}
+
+.social-item:hover,
+.social-item:focus-visible {
+    transform: translateY(-6px) scale(1.12);
+    background: var(--forest);
+    color: var(--cream);
+
+    box-shadow: 0 12px 25px #263D3030;
+}
+
+/* SOCIAL INFORMATION POPUP */
+
+.social-detail {
+    position: absolute;
+    bottom: 75px;
+    left: 50%;
+
+    transform: translate(-50%, 10px);
+
+    background: var(--forest);
+    color: var(--cream);
+
+    padding: 13px 20px;
+    border-radius: 12px;
+
+    min-width: 150px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    box-shadow: 0 10px 25px #263D3030;
+
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.social-detail strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.social-detail small {
+    font-size: 10px;
+    color: var(--beige);
+}
+
+/* SHOW POPUP */
+
+.social-item:hover .social-detail,
+.social-item:focus-visible .social-detail {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 35px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+footer p,
+footer > a:last-child {
+    font-size: 10px;
+    color: var(--beige);
+    text-decoration: none;
+}
+
+/* =========================
+   CUSTOM CURSOR
+========================= */
+
+.custom-cursor {
+    width: 18px;
+    height: 18px;
+
+    background: #526B5080;
+    border: 1px solid var(--olive);
+    border-radius: 50%;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    pointer-events: none;
+    z-index: 9999;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        background 0.3s ease;
+}
+
+.custom-cursor.hover {
+    width: 45px;
+    height: 45px;
+    background: #526B5030;
+    border-color: var(--olive);
+}
+
+/* Keep normal pointer visible */
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 65px 6% 75px;
+    }
+
+    .hero-content h1 {
+        font-size: 110px;
+    }
+
+    .hero-description {
+        margin: 20px auto;
+    }
+
+    .hero-visual {
+        min-height: 390px;
+    }
+
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-row {
+        gap: 18px;
+    }
+
+    .social-item {
+        width: 48px;
+        height: 48px;
+    }
+
+    .contact {
+        padding: 90px 20px 70px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+}
+/* KEEP THE SAME CURSOR EVERYWHERE */
+
+body,
+body * {
+    cursor: default !important;
+}
+/* DROPDOWN LINKS IN ONE VERTICAL STACK */
+.extra-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 130px;
+}
+
+.extra-links a {
+    display: block;
+    width: 100%;
+}
+
+/* SEPARATE DROPDOWN BLOCKS */
+.extra-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.extra-links a {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    background: #F3EFE4;
+    border: 1px solid #D8CFB8;
+    border-radius: 10px;
+    text-align: center;
+    color: #263D30;
+    transition: 0.3s ease;
+}
+
+.extra-links a:hover {
+    background: #263D30;
+    color: #F3EFE4;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(38, 61, 48, 0.15);
+}
+
+
+/* =================================
+   SARA - MY ACCOUNT PAGE
+================================= */
+
+.account-header {
+    background: #F3EFE4;
+    text-align: center;
+    padding: 75px 20px 65px;
+}
+
+.account-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #263D30;
+    margin: 12px 0;
+}
+
+.account-header > p:last-child {
+    color: #526B50;
+    font-size: 14px;
+}
+
+.account-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #7A896D;
+    font-weight: 600;
+}
+
+.account-container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.account-card {
+    background: #FAF9F4;
+    border: 1px solid #D8CFB8;
+    border-radius: 18px;
+    padding: 30px;
+    transition: 0.3s ease;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(38, 61, 48, 0.10);
+}
+
+.account-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.account-card-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: #263D30;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.account-card-heading i {
+    font-size: 23px;
+    color: #526B50;
+}
+
+.account-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.account-details span {
+    color: #7B806F;
+    font-size: 13px;
+}
+
+.account-details p {
+    color: #263D30;
+    margin-top: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* ADDRESS */
+
+.saved-address {
+    padding: 18px;
+    background: #F3EFE4;
+    border-radius: 12px;
+    line-height: 1.8;
+    color: #526B50;
+    font-size: 13px;
+}
+
+.saved-address h3 {
+    color: #263D30;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.address-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #526B50;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+
+.account-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 12px 20px;
+    background: #263D30;
+    color: #F3EFE4;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.account-button:hover {
+    background: #526B50;
+    transform: translateY(-2px);
+}
+
+/* FORMS */
+
+.account-form {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #D8CFB8;
+}
+
+.account-form[hidden] {
+    display: none;
+}
+
+.account-form label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #526B50;
+    font-size: 12px;
+}
+
+.account-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8CFB8;
+    border-radius: 8px;
+    background: #F3EFE4;
+    color: #263D30;
+    font-family: inherit;
+    outline: none;
+}
+
+.account-form input:focus {
+    border-color: #526B50;
+}
+
+/* ORDERS */
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.order-top h3,
+.history-order h3 {
+    color: #263D30;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.order-top > div > span,
+.history-order > div > span {
+    font-size: 11px;
+    color: #7B806F;
+}
+
+.order-details > p {
+    color: #7B806F;
+    font-size: 13px;
+    margin: 9px 0;
+}
+
+.order-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.transit {
+    background: #E8EBD9;
+    color: #526B50;
+}
+
+.delivered {
+    background: #E4EDE2;
+    color: #526B50;
+}
+
+/* TRACKING BAR */
+
+.tracking-bar {
+    height: 5px;
+    background: #D8CFB8;
+    border-radius: 10px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.tracking-progress {
+    width: 65%;
+    height: 100%;
+    background: #526B50;
+    border-radius: 10px;
+}
+
+.tracking-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #7B806F;
+    font-size: 10px;
+    margin-top: 10px;
+}
+
+/* ORDER HISTORY */
+
+.history-order {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #E5E0D4;
+}
+
+.history-order:last-child {
+    border-bottom: none;
+}
+
+.history-order p {
+    color: #7B806F;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.history-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    color: #263D30;
+    font-size: 14px;
+}
+
+/* SUPPORT */
+
+.support-card > p {
+    color: #7B806F;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    .account-container {
+        grid-template-columns: 1fr;
+        margin: 35px auto;
+    }
+
+    .account-header h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .account-details {
+        grid-template-columns: 1fr;
+    }
+
+    .account-card {
+        padding: 22px;
+    }
+
+    .order-top {
+        flex-direction: column;
+    }
+
+}
+
+/* ACCOUNT PAGE LAYOUT REFINEMENTS */
+
+.account-container {
+    align-items: start;
+}
+
+/* Make support section full width */
+.support-card {
+    grid-column: 1 / -1;
+}
+
+
+/* ADDRESS MANAGEMENT BUTTONS */
+
+.address-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.address-action-btn {
+    padding: 8px 12px;
+    border: 1px solid #D8CFB8;
+    border-radius: 7px;
+    background: #FAF9F4;
+    color: #526B50;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.address-action-btn:hover {
+    background: #263D30;
+    color: #F3EFE4;
+}
+
+/* BALANCED ACCOUNT DASHBOARD */
+
+.account-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 25px;
+}
+
+.account-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-width: 0;
+}
+
+.account-card {
+    height: fit-content;
+    min-width: 0;
+}
+
+/* FULL WIDTH SUPPORT SECTION */
+
+.support-card {
+    grid-column: 1 / -1;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+    .account-container {
+        grid-template-columns: 1fr;
+    }
+
+    .support-card {
+        grid-column: auto;
+    }
+}
+
+
+/* SARA HOMEPAGE PRODUCT IMAGE */
+
+.hero-image-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-product-image {
+    display: block;
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    transition: transform 0.5s ease;
+}
+
+.hero-product-image {
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.hero-product-image:hover {
+    transform: translateY(-12px);
+    filter: drop-shadow(0 18px 15px rgba(38, 61, 48, 0.18));
+}
+
+
+@media (max-width: 768px) {
+
+    .hero-image-visual {
+        width: 100%;
+    }
+
+    .hero-product-image {
+        max-width: 420px;
+    }
+
+}
+
+/* ==================================
+   SARA CINEMATIC OPENING ANIMATION
+================================== */
+
+body.intro-active {
+    overflow: hidden;
+}
+
+.sara-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    background: #263D30;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1200px;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.sara-intro.intro-finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* BRAND LETTERS */
+
+.intro-brand {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(100px, 20vw, 230px);
+    color: #F3EFE4;
+    letter-spacing: 5px;
+    white-space: nowrap;
+}
+
+.intro-sa,
+.intro-ra {
+    display: inline-block;
+    transition: transform 1.3s cubic-bezier(.2,.8,.2,1),
+                opacity 0.8s ease;
+}
+
+.intro-sa {
+    animation: moveSA 1.5s 0.8s forwards;
+}
+
+.intro-ra {
+    animation: moveRA 1.5s 0.8s forwards;
+}
+
+@keyframes moveSA {
+    to {
+        transform: translateX(-110vw);
+        opacity: 0;
+    }
+}
+
+@keyframes moveRA {
+    to {
+        transform: translateX(110vw);
+        opacity: 0;
+    }
+}
+
+/* PRODUCT REVEAL */
+
+.intro-product {
+    position: absolute;
+    width: min(75vw, 650px);
+    z-index: 2;
+    opacity: 0;
+    transform: translateZ(-250px) scale(0.55);
+    animation: productReveal 1.5s 1.4s
+               cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.intro-product img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 35px 35px rgba(0,0,0,0.3));
+}
+
+@keyframes productReveal {
+    0% {
+        opacity: 0;
+        transform: translateZ(-250px) scale(0.55);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateZ(80px) scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateZ(0) scale(1);
+    }
+}
+
+/* TAGLINE */
+
+.intro-tagline {
+    position: absolute;
+    bottom: 9%;
+    color: #D8CFB8;
+    font-size: 11px;
+    letter-spacing: 5px;
+    opacity: 0;
+    animation: taglineReveal 0.8s 2.7s forwards;
+    z-index: 4;
+}
+
+@keyframes taglineReveal {
+    to {
+        opacity: 1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .intro-product {
+        width: 90vw;
+    }
+
+    .intro-brand {
+        font-size: 27vw;
+    }
+
+    .intro-tagline {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-sa,
+    .intro-ra,
+    .intro-product,
+    .intro-tagline {
+        animation-duration: 0.01ms;
+        animation-delay: 0ms;
+    }
+}
+
+
+/* =========================================
+   SARA HOMEPAGE HERO OPENING ANIMATION
+========================================= */
+
+.hero {
+    min-height: calc(100vh - 85px);
+    overflow: hidden;
+}
+
+/* Animation layer */
+
+.hero-intro-animation {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        120deg,
+        #D8CFB8,
+        #E8E4D6,
+        #BBC7AD
+    );
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Show animation when hero is active */
+
+.hero.is-animating .hero-intro-animation {
+    visibility: visible;
+    opacity: 1;
+    animation: heroIntroDisappear 1.2s ease-in-out 6s forwards;
+}
+
+/* SARA letters */
+
+.hero-intro-brand {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(120px, 22vw, 260px);
+    color: #263D30;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    z-index: 3;
+}
+
+.hero-intro-sa,
+.hero-intro-ra {
+    display: inline-block;
+}
+
+.hero.is-animating .hero-intro-sa {
+    animation: heroMoveLeft 2.4s cubic-bezier(.65, 0, .35, 1) 1s forwards;
+}
+
+.hero.is-animating .hero-intro-ra {
+    animation: heroMoveRight 2.4s cubic-bezier(.65, 0, .35, 1) 1s forwards;
+}
+
+/* Product reveal */
+
+.hero-intro-product {
+    position: absolute;
+    width: min(75%, 650px);
+    opacity: 0;
+    transform: scale(0.55) translateY(35px);
+    z-index: 2;
+}
+
+.hero.is-animating .hero-intro-product {
+    animation: heroProductReveal 2.8s cubic-bezier(.16, 1, .3, 1) 2s forwards;
+}
+
+.hero-intro-product img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    filter: drop-shadow(
+        0 30px 25px rgba(38,61,48,0.22)
+    );
+}
+
+/* Tagline */
+
+.hero-intro-tagline {
+    position: absolute;
+    bottom: 9%;
+    color: #526B50;
+    font-size: 10px;
+    letter-spacing: 4px;
+    opacity: 0;
+}
+
+.hero.is-animating .hero-intro-tagline {
+    animation: heroTaglineReveal 1s ease-in-out 4.5s forwards;
+}
+
+/* Letter movement */
+
+@keyframes heroMoveLeft {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(-110vw);
+        opacity: 0;
+    }
+}
+
+@keyframes heroMoveRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(110vw);
+        opacity: 0;
+    }
+}
+
+/* 3D product reveal */
+
+@keyframes heroProductReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(35px);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.08) translateY(-8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Tagline reveal */
+
+@keyframes heroTaglineReveal {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Fade out opening layer */
+
+@keyframes heroIntroDisappear {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Reveal normal homepage content */
+
+.hero-content,
+.hero-image-visual {
+    opacity: 0;
+}
+
+.hero.is-animating .hero-content,
+.hero.is-animating .hero-image-visual {
+    animation: actualHeroReveal 1.2s ease-in-out 6s forwards;
+}
+
+@keyframes actualHeroReveal {
+    to {
+        opacity: 1;
+    }
+}
+
+
+
+/* =================================
+   SARA HERO SCROLL REPLAY CONTROLLER
+================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const hero = document.querySelector(".hero");
+
+    if (!hero) return;
+
+    const observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                // Replay the animation
+                hero.classList.add("is-animating");
+
+            } else {
+
+                // Reset animation after leaving the hero
+                hero.classList.remove("is-animating");
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.35
+    });
+
+    observer.observe(hero);
+
+});
+
+
+/* =================================
+   SARA - PRODUCTS PAGE
+================================= */
+
+.products-header {
+    text-align: center;
+    padding: 75px 20px 55px;
+    background: var(--cream);
+}
+
+.products-label {
+    color: var(--olive);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.products-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--forest);
+    margin-bottom: 15px;
+}
+
+.products-header > p:last-child {
+    color: var(--olive);
+    font-size: 14px;
+}
+
+.products-container {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 25px 7% 100px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid #D8CFB8;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(38, 61, 48, 0.15);
+}
+
+.product-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--forest);
+    text-align: left;
+    cursor: pointer;
+}
+
+.product-image {
+    height: 390px;
+    position: relative;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.product-tag {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: var(--cream);
+    color: var(--forest);
+    padding: 9px 13px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    border-radius: 30px;
+}
+
+.product-info {
+    padding: 24px 22px;
+}
+
+.product-category {
+    color: var(--olive);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.product-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 22px;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.product-bottom strong {
+    font-size: 16px;
+    color: var(--forest);
+}
+
+.view-product {
+    color: var(--olive);
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.product-card:hover .view-product {
+    letter-spacing: 1px;
+}
+
+
+/* RESPONSIVE PRODUCTS PAGE */
+
+@media (max-width: 900px) {
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .products-header {
+        padding: 55px 20px 35px;
+    }
+
+    .products-header h1 {
+        font-size: 38px;
+    }
+
+    .products-container {
+        padding: 20px 6% 70px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .product-image {
+        height: 380px;
+    }
+
+}
+
+.products-header {
+    text-align: center !important;
+    width: 100%;
+}
+
+
+
+/* ==========================================
+   SARA — LUXURY PRODUCT COLLECTION
+========================================== */
+
+/* Product cards */
+
+.product-card {
+    height: 100%;
+    background: #FAF9F4;
+    border: 1px solid rgba(82, 107, 80, 0.20);
+    border-radius: 18px;
+    overflow: hidden;
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 24px 48px rgba(38, 61, 48, 0.13);
+    border-color: #A8B69A;
+}
+
+/* Make each button fill its card */
+
+.product-open {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+/* Images remain still */
+
+.product-image {
+    height: 390px;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+    background: #E8E2D5;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: none !important;
+}
+
+.product-card:hover .product-image img {
+    transform: none !important;
+}
+
+/* Product image label */
+
+.product-tag {
+    top: 20px;
+    left: 20px;
+    padding: 10px 16px;
+
+    background: rgba(250, 249, 244, 0.95);
+    border: 1px solid rgba(82, 107, 80, 0.16);
+    border-radius: 30px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Information section */
+
+.product-info {
+    flex: 1;
+    min-height: 205px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 25px 23px;
+    background: linear-gradient(
+        145deg,
+        #FAF9F4,
+        #F5F2E9
+    );
+}
+
+/* Category */
+
+.product-category {
+    font-size: 9px;
+    letter-spacing: 2.8px;
+    font-weight: 600;
+    color: #849078;
+    margin-bottom: 13px;
+}
+
+/* Product name */
+
+.product-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #263D30;
+    margin-bottom: 22px;
+}
+
+/* Price and explore section */
+
+.product-bottom {
+    margin-top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(82, 107, 80, 0.18);
+    padding-top: 17px;
+    font-size: 12px;
+}
+  
+
+.product-bottom p {
+    color: #526B50;
+}
+
+.product-bottom strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #263D30;
+}
+
+/* Explore link */
+
+.view-product {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #526B50;
+
+    transition: letter-spacing 0.3s ease;
+}
+
+.product-card:hover .view-product {
+    letter-spacing: 2px;
+}
+
+/* Collection spacing */
+
+.products-grid {
+    align-items: stretch;
+    gap: 30px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .product-image {
+        height: 350px;
+    }
+
+    .product-info {
+        min-height: 215px;
+        padding: 23px 20px;
+    }
+
+    .product-info h2 {
+        font-size: 23px;
+    }
+
+}
+
+/* PRODUCT DETAIL VIEW */
+
+.product-detail {
+    max-width: 1250px;
+    margin: 60px auto 100px;
+    padding: 0 5%;
+}
+
+.product-detail[hidden] {
+    display: none;
+}
+
+.back-to-products {
+    background: none;
+    border: none;
+    color: #526B50;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 35px;
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 70px;
+    align-items: start;
+}
+
+/* MAIN GALLERY */
+
+.main-gallery-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #F3EFE4;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.main-gallery-image > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* GALLERY ARROWS */
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(250, 249, 244, 0.9);
+    color: #263D30;
+    font-size: 19px;
+    cursor: pointer;
+    z-index: 2;
+    transition: background 0.3s ease;
+}
+
+.gallery-arrow:hover {
+    background: #D8CFB8;
+}
+
+.prev-arrow {
+    left: 18px;
+}
+
+.next-arrow {
+    right: 18px;
+}
+
+/* IMAGE COUNTER */
+
+.gallery-counter {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    background: rgba(38, 61, 48, 0.85);
+    color: white;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* THUMBNAILS */
+
+.gallery-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.thumbnail {
+    height: 110px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: #F3EFE4;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail.active {
+    border: 2px solid #526B50;
+}
+
+/* PRODUCT INFORMATION */
+
+.detail-information {
+    padding-top: 20px;
+}
+
+.detail-information h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: #263D30;
+    margin: 12px 0 18px;
+}
+
+.detail-information > p {
+    color: #526B50;
+    line-height: 1.8;
+}
+
+.detail-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #263D30;
+    margin: 28px 0;
+}
+
+.size-heading {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.size-options {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.size-option {
+    padding: 12px 22px;
+    background: transparent;
+    border: 1px solid #D8CFB8;
+    color: #263D30;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.size-option.active {
+    background: #263D30;
+    color: #FAF9F4;
+    border-color: #263D30;
+}
+
+.detail-add-cart {
+    width: 100%;
+    padding: 17px;
+    background: #263D30;
+    color: #FAF9F4;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 1px;
+}
+
+.detail-add-cart:hover {
+    background: #526B50;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .detail-information h1 {
+        font-size: 30px;
+    }
+
+    .thumbnail {
+        height: 85px;
+    }
+
+}
+/* PRODUCT INFORMATION SECTIONS */
+
+
+/* COMPACT PRODUCT INFORMATION LAYOUT */
+
+.product-extra-details {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 75px;
+    row-gap: 25px;
+    align-items: start;
+}
+
+.detail-section {
+    padding: 20px 0;
+    border-top: 1px solid rgba(82, 107, 80, 0.22);
+    min-height: unset;
+    margin: 0;
+}
+
+.detail-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #263D30;
+    margin: 9px 0 12px;
+}
+
+.detail-section > p:not(.products-label),
+.detail-section li {
+    color: #526B50;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 5px;
+}
+
+.detail-section ul {
+    padding-left: 18px;
+    margin-top: 8px;
+}
+
+.detail-section .products-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .product-extra-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .detail-section h2 {
+        font-size: 23px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .product-extra-details {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 55px;
+    }
+}
+
+/* SARA NUTRITION TABLE */
+
+.nutrition-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+}
+
+.nutrition-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #263D30;
+}
+
+.nutrition-table th,
+.nutrition-table td {
+    padding: 11px 9px;
+    text-align: left;
+    border-bottom: 1px solid rgba(82, 107, 80, 0.18);
+}
+
+.nutrition-table th {
+    background: #263D30;
+    color: #FAF9F4;
+    font-weight: 500;
+}
+
+.nutrition-table tr:nth-child(even) {
+    background: rgba(168, 182, 154, 0.12);
+}
+
+.detail-section h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #263D30;
+    margin: 18px 0 7px;
+}
+
+#detailUsage {
+    padding-left: 20px;
+    color: #526B50;
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+/* SARA CART DESIGN */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 0.8fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 25px;
+    padding: 0 0 25px;
+    border-bottom: 1px solid rgba(82, 107, 80, 0.2);
+}
+
+.cart-item > img {
+    width: 155px;
+    height: 165px;
+    object-fit: cover;
+    background: #F3EFE4;
+    border-radius: 5px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #263D30;
+    margin: 5px 0 10px;
+}
+
+.cart-item-info p {
+    color: #526B50;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.cart-item-info strong {
+    color: #263D30;
+    font-size: 15px;
+}
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 17px;
+}
+
+.cart-quantity button {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 1px solid #D8CFB8;
+    color: #263D30;
+    cursor: pointer;
+}
+
+.cart-quantity span {
+    color: #263D30;
+    font-size: 13px;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: #8B6D60;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.cart-summary {
+    background: #F3EFE4;
+    padding: 30px;
+    position: sticky;
+    top: 30px;
+}
+
+.cart-summary h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 27px;
+    color: #263D30;
+    margin: 15px 0 25px;
+}
+
+.summary-line,
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    font-size: 12px;
+    color: #526B50;
+    border-bottom: 1px solid rgba(82, 107, 80, 0.2);
+}
+
+.summary-total {
+    color: #263D30;
+    font-size: 15px;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.summary-total strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.checkout-button {
+    width: 100%;
+    padding: 16px;
+    background: #263D30;
+    color: #FAF9F4;
+    border: none;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.continue-shopping {
+    display: inline-block;
+    margin-top: 20px;
+    color: #526B50;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.empty-cart h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: #263D30;
+    margin: 15px 0;
+}
+
+.empty-cart p {
+    color: #526B50;
+    font-size: 13px;
+}
+
+.empty-cart .continue-shopping {
+    padding: 15px 25px;
+    background: #263D30;
+    color: #FAF9F4;
+}
+
+@media (max-width: 768px) {
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .cart-item > img {
+        width: 115px;
+        height: 130px;
+    }
+
+    .cart-item-info h3 {
+        font-size: 18px;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+
+}
+
+/* =================================
+   SARA — PREMIUM CART DESIGN
+================================= */
+
+.cart-header {
+    padding: 75px 20px 50px;
+    text-align: center;
+}
+
+.cart-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 400;
+    color: #263D30;
+    margin: 12px 0;
+}
+
+.cart-header > p:last-child {
+    font-size: 14px;
+    color: #718071;
+}
+
+/* Main cart layout */
+
+.cart-container {
+    max-width: 1250px;
+    margin: 0 auto 100px;
+    padding: 0 35px;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.65fr 0.85fr;
+    gap: 35px;
+    align-items: start;
+}
+
+/* Product area */
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    background: #FAF9F4;
+    border: 1px solid #E7E2D5;
+    border-radius: 22px;
+    box-shadow: 0 5px 18px rgba(38, 61, 48, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cart-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(38, 61, 48, 0.08);
+}
+
+.cart-item > img {
+    width: 155px;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 16px;
+    background: #F0EDE3;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: #263D30;
+    margin: 0 0 10px;
+}
+
+.cart-item-info p {
+    color: #718071;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.cart-item-info strong {
+    display: block;
+    color: #263D30;
+    font-size: 19px;
+    margin-top: 12px;
+}
+
+/* Quantity controls */
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.quantity-controls button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #D8CFB8;
+    border-radius: 50%;
+    background: transparent;
+    color: #263D30;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.quantity-controls button:hover {
+    background: #263D30;
+    color: #FAF9F4;
+}
+
+.remove-item {
+    margin-top: 12px;
+    border: none;
+    background: transparent;
+    color: #987E70;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Order summary */
+
+.cart-summary {
+    background: #EAEDE4;
+    border: 1px solid #DCE2D5;
+    border-radius: 24px;
+    padding: 32px;
+    position: sticky;
+    top: 30px;
+}
+
+.cart-summary h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 400;
+    color: #263D30;
+    margin: 12px 0 30px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    color: #667565;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #D0D8CA;
+    padding-top: 22px;
+    margin-top: 10px;
+    color: #263D30;
+    font-size: 18px;
+}
+
+.summary-total strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+/* Checkout */
+
+.checkout-button {
+    width: 100%;
+    padding: 18px;
+    margin-top: 28px;
+    border: none;
+    border-radius: 50px;
+    background: #263D30;
+    color: #FAF9F4;
+    font-size: 14px;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.continue-shopping {
+    display: inline-block;
+    margin-top: 23px;
+    color: #526B50;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.continue-shopping:hover {
+    color: #263D30;
+}
+
+/* Empty cart */
+
+.empty-cart {
+    text-align: center;
+    padding: 65px 25px;
+    background: #FAF9F4;
+    border: 1px solid #E7E2D5;
+    border-radius: 25px;
+}
+
+.empty-cart h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: #263D30;
+}
+
+/* Mobile */
+
+@media (max-width: 850px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 550px) {
+    .cart-container {
+        padding: 0 16px;
+    }
+
+    .cart-item {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .cart-item > img {
+        width: 105px;
+        height: 125px;
+    }
+
+    .cart-item-info h3 {
+        font-size: 19px;
+    }
+
+    .cart-header h1 {
+        font-size: 34px;
+    }
+}
+
+/* =====================================
+   SARA ABOUT PAGE
+===================================== */
+
+.about-hero {
+    min-height: 580px;
+    padding: 70px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    background: #F3EFE4;
+}
+
+.about-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #71816C;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 5vw, 68px);
+    line-height: 1.13;
+    font-weight: 400;
+    color: #263D30;
+    margin: 0;
+}
+
+.about-hero h1 span,
+.about-story h2 span,
+.science-content h2 span,
+.values-heading h2 span,
+.foundation-heading h2 span,
+.about-closing h2 span {
+    color: #819477;
+    font-style: italic;
+}
+
+.about-hero-content > p:not(.about-eyebrow) {
+    max-width: 440px;
+    color: #687566;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 25px 0;
+}
+
+.about-hero-link,
+.about-text-link {
+    display: inline-block;
+    color: #263D30;
+    text-decoration: none;
+    border-bottom: 1px solid #A8B69A;
+    padding-bottom: 7px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.about-hero-image {
+    height: 450px;
+    overflow: hidden;
+    border-radius: 180px 180px 22px 22px;
+}
+
+.about-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* OUR STORY */
+
+.about-story {
+    padding: 115px 12%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    background: #FAF9F4;
+}
+
+.about-story h2,
+.science-content h2,
+.values-heading h2,
+.foundation-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    line-height: 1.2;
+    font-weight: 400;
+    color: #263D30;
+    margin: 0;
+}
+
+.about-story-text p {
+    font-size: 14px;
+    color: #687566;
+    line-height: 2;
+    margin: 0 0 19px;
+}
+
+/* SCIENCE */
+
+.about-science {
+    padding: 100px 9%;
+    background: #EAEDE4;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.science-image {
+    height: 520px;
+    overflow: hidden;
+    border-radius: 22px 150px 22px 22px;
+}
+
+.science-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.science-content h2 {
+    max-width: 480px;
+    margin-bottom: 25px;
+}
+
+.science-content > p:not(.about-eyebrow) {
+    color: #687566;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.science-highlight {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border-top: 1px solid #D1D9CC;
+    padding: 17px 0;
+}
+
+.science-highlight span {
+    color: #819477;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.science-highlight p {
+    color: #405441;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* VALUES */
+
+.about-values {
+    padding: 110px 8%;
+    background: #F3EFE4;
+}
+
+.values-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.values-heading > p:last-child {
+    color: #758171;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.value-card {
+    background: #FAF9F4;
+    border: 1px solid #E6E2D7;
+    border-radius: 20px;
+    padding: 32px 25px;
+    min-height: 220px;
+    transition: 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(38, 61, 48, 0.08);
+}
+
+.value-card span {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #A8B69A;
+}
+
+.value-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #263D30;
+    margin: 22px 0 12px;
+}
+
+.value-card p {
+    color: #758171;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FOUNDATION */
+
+.about-foundation {
+    padding: 110px 8%;
+    background: #FAF9F4;
+    text-align: center;
+}
+
+.foundation-heading {
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.foundation-heading > p:last-child {
+    color: #758171;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.foundation-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.foundation-card {
+    padding: 30px 24px;
+    border: 1px solid #E5E1D6;
+    border-radius: 18px;
+    background: #F3EFE4;
+    min-height: 190px;
+}
+
+.team-label {
+    color: #829276;
+    letter-spacing: 2px;
+    font-size: 9px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.foundation-card h3 {
+    color: #263D30;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.foundation-card > p:last-child {
+    color: #758171;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CLOSING */
+
+.about-closing {
+    padding: 100px 20px;
+    text-align: center;
+    background: #263D30;
+}
+
+.about-closing .about-eyebrow {
+    color: #C4D0B9;
+}
+
+.about-closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.25;
+    font-weight: 400;
+    color: #FAF9F4;
+    margin: 20px 0;
+}
+
+.about-closing h2 span {
+    color: #B7C5A9;
+}
+
+.about-closing > p:not(.about-eyebrow) {
+    color: #D3DCCE;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.about-shop-button {
+    display: inline-block;
+    padding: 15px 35px;
+    border-radius: 40px;
+    background: #F3EFE4;
+    color: #263D30;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.about-shop-button:hover {
+    background: #A8B69A;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .about-hero,
+    .about-story,
+    .about-science {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-hero {
+        padding: 65px 7%;
+    }
+
+    .about-hero-image {
+        height: 380px;
+    }
+
+    .about-story {
+        padding: 75px 8%;
+    }
+
+    .about-science {
+        padding: 75px 8%;
+    }
+
+    .science-image {
+        height: 380px;
+    }
+
+    .values-grid,
+    .foundation-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .values-grid,
+    .foundation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-story h2,
+    .science-content h2,
+    .values-heading h2,
+    .foundation-heading h2 {
+        font-size: 36px;
+    }
+
+    .about-hero-image {
+        height: 300px;
+    }
+
+    .science-image {
+        height: 300px;
+    }
+}
+/* CART NOTIFICATION */
+
+.cart-nav-icon {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -11px;
+    right: -7px;
+    min-width: 14px;
+    height: 14px;
+    padding: 0 3px;
+    background: #819477;
+    color: white;
+    font-size: 9px;
+    font-weight: 600;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}

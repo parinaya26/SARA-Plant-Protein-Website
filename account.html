@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | SARA</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+    <a href="index.html" class="logo">SARA.</a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+
+        <a href="cart.html" class="nav-icon-link cart-nav-icon" aria-label="Cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </a>
+
+        <a href="account.html" class="nav-icon-link active" aria-label="My Account">
+            <i class="fa-regular fa-user"></i>
+        </a>
+    </div>
+</nav>
+
+
+    <!-- ACCOUNT INTRO -->
+    <section class="account-header">
+
+        <p class="account-label">YOUR PERSONAL SPACE</p>
+
+        <h1>My Account</h1>
+
+        <p>Welcome back. Your SARA experience, all in one place.</p>
+
+    </section>
+
+
+    <!-- ACCOUNT DASHBOARD -->
+    <main class="account-container">
+
+    <div class="account-column">
+
+        <!-- PERSONAL INFORMATION SECTION HERE -->
+
+        <!-- ORDERS IN TRANSIT SECTION HERE -->
+
+    </div>
+
+
+    <div class="account-column">
+
+        <!-- MY ADDRESSES SECTION HERE -->
+
+        <!-- ORDER HISTORY SECTION HERE -->
+
+    </div>
+
+
+    <!-- HELP AND SUPPORT SECTION HERE -->
+
+</main>
+
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="account-card">
+
+            <div class="account-card-heading">
+
+                <div>
+                    <p class="account-label">PROFILE</p>
+                    <h2>Personal Information</h2>
+                </div>
+
+                <i class="fa-regular fa-user"></i>
+
+            </div>
+
+            <div class="account-details">
+
+                <div>
+                    <span>Full Name</span>
+                    <p id="profileName">Alex Morgan</p>
+                </div>
+
+                <div>
+                    <span>Email Address</span>
+                    <p id="profileEmail">alex@example.com</p>
+                </div>
+
+                <div>
+                    <span>Phone Number</span>
+                    <p id="profilePhone">+91 98765 43210</p>
+                </div>
+
+            </div>
+
+            <button class="account-button" id="editProfileBtn">
+                <i class="fa-regular fa-pen-to-square"></i>
+                Edit Profile
+            </button>
+
+            <form id="profileForm" class="account-form" hidden>
+
+                <label>Full Name</label>
+                <input type="text" id="editName" required>
+
+                <label>Email Address</label>
+                <input type="email" id="editEmail" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="editPhone" required>
+
+                <button type="submit" class="account-button">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- DELIVERY ADDRESS -->
+        <section class="account-card">
+
+            <div class="account-card-heading">
+
+                <div>
+                    <p class="account-label">DELIVERY DETAILS</p>
+                    <h2>My Addresses</h2>
+                </div>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+            </div>
+
+            <div id="addressList">
+
+                <div class="saved-address">
+
+                    <h3>Home Address</h3>
+
+                    <p>Alex Morgan</p>
+                    <p>Flat 204, Green Residency</p>
+                    <p>Electronic City, Bengaluru</p>
+                    <p>Karnataka - 560100</p>
+                    <p>India</p>
+
+                    <span class="address-tag">DEFAULT ADDRESS</span>
+
+                </div>
+
+            </div>
+
+            <button class="account-button" id="addAddressBtn">
+                <i class="fa-solid fa-plus"></i>
+                Add New Address
+            </button>
+
+            <form id="addressForm" class="account-form" hidden>
+
+                <label>Address Name</label>
+                <input type="text" id="addressName" placeholder="Home / Work" required>
+
+                <label>Full Name</label>
+                <input type="text" id="addressFullName" required>
+
+                <label>House / Flat Number</label>
+                <input type="text" id="addressHouse" required>
+
+                <label>Street / Area</label>
+                <input type="text" id="addressStreet" required>
+
+                <label>City</label>
+                <input type="text" id="addressCity" required>
+
+                <label>State</label>
+                <input type="text" id="addressState" required>
+
+                <label>PIN Code</label>
+                <input type="text" id="addressPin" required>
+
+                <button type="submit" class="account-button">
+                    Save Address
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ORDERS IN TRANSIT -->
+        <section class="account-card">
+
+            <div class="account-card-heading">
+
+                <div>
+                    <p class="account-label">CURRENT ORDERS</p>
+                    <h2>Orders in Transit</h2>
+                </div>
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+            </div>
+
+            <div class="order-details">
+
+                <div class="order-top">
+
+                    <div>
+                        <span>ORDER #SARA1024</span>
+                        <h3>Mung Bean Protein</h3>
+                    </div>
+
+                    <span class="order-status transit">In Transit</span>
+
+                </div>
+
+                <p>Quantity: 1</p>
+<p>Order Total: ₹999</p>
+<p>Expected Delivery: 15 December 2026</p>
+
+                <div class="tracking-bar">
+                    <div class="tracking-progress"></div>
+                </div>
+
+                <div class="tracking-labels">
+                    <span>Placed</span>
+                    <span>Shipped</span>
+                    <span>Delivered</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        
+<!-- ORDER HISTORY -->
+<section class="account-card">
+
+    <div class="account-card-heading">
+
+        <div>
+            <p class="account-label">YOUR PURCHASES</p>
+            <h2>Order History</h2>
+        </div>
+
+        <i class="fa-solid fa-clock-rotate-left"></i>
+
+    </div>
+
+    <div class="history-order">
+
+        <div>
+            <h3>Black-Eyed Pea Protein</h3>
+            <span>ORDER #SARA0981</span>
+            <p>20 November 2026</p>
+        </div>
+
+        <div class="history-right">
+            <strong>₹999</strong>
+            <span class="order-status delivered">Delivered</span>
+        </div>
+
+    </div>
+
+    <div class="history-order">
+
+        <div>
+            <h3>Mung Bean Protein</h3>
+            <span>ORDER #SARA0872</span>
+            <p>05 October 2026</p>
+        </div>
+
+        <div class="history-right">
+            <strong>₹999</strong>
+            <span class="order-status delivered">Delivered</span>
+        </div>
+
+    </div>
+
+    <div class="history-order">
+
+        <div>
+            <h3>Cocoa Protein Drink Premix</h3>
+            <span>ORDER #SARA0753</span>
+            <p>15 September 2026</p>
+        </div>
+
+        <div class="history-right">
+            <strong>₹299</strong>
+            <span class="order-status delivered">Delivered</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- HELP AND SUPPORT -->
+        <section class="account-card support-card">
+
+            <div class="account-card-heading">
+
+                <div>
+                    <p class="account-label">WE ARE HERE TO HELP</p>
+                    <h2>Need Assistance?</h2>
+                </div>
+
+                <i class="fa-regular fa-comments"></i>
+
+            </div>
+
+            <p>Have a question about your account or an order?</p>
+
+            <a href="mailto:hello@sara.example" class="account-button">
+                Contact SARA Support
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h2>SARA</h2>
+
+        <p>Nourishment, redefined.</p>
+
+        <p>© 2026 SARA. All rights reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

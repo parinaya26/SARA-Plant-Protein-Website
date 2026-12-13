@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SARA | Our Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+    <a href="index.html" class="logo">SARA.</a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Products</a>
+
+        <a href="cart.html" class="nav-icon-link cart-nav-icon" aria-label="Cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </a>
+
+        <a href="account.html" class="nav-icon-link" aria-label="My Account">
+            <i class="fa-regular fa-user"></i>
+        </a>
+    </div>
+</nav>
+
+
+    <!-- PRODUCTS HEADER -->
+
+    <section class="products-header">
+
+        <p class="products-label">THE SARA COLLECTION</p>
+
+        <h1>Our Products</h1>
+
+        <p>
+            Thoughtfully crafted plant protein for everyday nourishment.
+        </p>
+
+    </section>
+
+
+    <!-- PRODUCT COLLECTION -->
+
+    <main class="products-container">
+
+        <div class="products-grid">
+
+
+            <!-- PRODUCT 1: BLACK-EYED PEA -->
+
+            <article class="product-card">
+
+                <button class="product-open"
+                    data-product="pea"
+                    aria-label="View Black-Eyed Pea Protein">
+
+                    <div class="product-image">
+
+                        <img src="images/pea-product.png.jpeg"
+                            alt="SARA Black-Eyed Pea Protein">
+
+                        <span class="product-tag">PLANT PROTEIN</span>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <p class="product-category">UNFLAVOURED</p>
+
+                        <h2>Black-Eyed Pea Protein</h2>
+
+                        <div class="product-bottom">
+
+                            <p>Starting from <strong>₹299</strong></p>
+
+                            <span class="view-product">Explore ↗</span>
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+            </article>
+
+
+            <!-- PRODUCT 2: MUNG BEAN -->
+
+            <article class="product-card">
+
+                <button class="product-open"
+                    data-product="mung"
+                    aria-label="View Mung Bean Protein">
+
+                    <div class="product-image">
+
+                        <img src="images/mung-product.png.jpeg"
+                            alt="SARA Mung Bean Protein">
+
+                        <span class="product-tag">PLANT PROTEIN</span>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <p class="product-category">UNFLAVOURED</p>
+
+                        <h2>Mung Bean Protein</h2>
+
+                        <div class="product-bottom">
+
+                            <p>Starting from <strong>₹299</strong></p>
+
+                            <span class="view-product">Explore ↗</span>
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+            </article>
+
+
+            <!-- PRODUCT 3: COCOA PREMIX -->
+
+            <article class="product-card">
+
+                <button class="product-open"
+                    data-product="cocoa"
+                    aria-label="View Cocoa Protein Drink Premix">
+
+                    <div class="product-image">
+
+                        <img src="images/cocoa-product.png.jpeg"
+                            alt="SARA Cocoa Protein Drink Premix">
+
+                        <span class="product-tag">PROTEIN DRINK</span>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <p class="product-category">COCOA FLAVOUR</p>
+
+                        <h2>Cocoa Protein Drink Premix</h2>
+
+                        <div class="product-bottom">
+
+                            <p>Starting from <strong>₹299</strong></p>
+
+                            <span class="view-product">Explore ↗</span>
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+            </article>
+
+
+        </div>
+
+    </main>
+
+        <!-- PRODUCT DETAIL VIEW -->
+
+    <section class="product-detail" id="productDetail" hidden>
+
+        <button class="back-to-products" id="backToProducts">
+            ← Back to Products
+        </button>
+
+        <div class="detail-layout">
+
+            <!-- IMAGE GALLERY -->
+
+            <div class="detail-gallery">
+
+                <div class="main-gallery-image">
+
+                    <button class="gallery-arrow prev-arrow" id="prevImage">
+                        &#10094;
+                    </button>
+
+                    <img id="mainProductImage" src="" alt="Product image">
+
+                    <button class="gallery-arrow next-arrow" id="nextImage">
+                        &#10095;
+                    </button>
+
+                    <span class="gallery-counter" id="galleryCounter">
+                        1 / 3
+                    </span>
+
+                </div>
+
+                <div class="gallery-thumbnails" id="galleryThumbnails">
+
+                    <button class="thumbnail active" data-index="0">
+                        <img id="thumb0" src="" alt="Product">
+                    </button>
+
+                    <button class="thumbnail" data-index="1">
+                        <img id="thumb1" src="" alt="Ingredients">
+                    </button>
+
+                    <button class="thumbnail" data-index="2">
+                        <img id="thumb2" src="" alt="Preparation">
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="detail-information">
+
+                <p class="product-category" id="detailCategory"></p>
+
+                <h1 id="detailName"></h1>
+
+                <p id="detailDescription"></p>
+
+                <div class="detail-price" id="detailPrice">
+                    ₹299
+                </div>
+
+                <p class="size-heading">Choose your size</p>
+
+                <div class="size-options">
+
+                    <button class="size-option active" data-price="299">
+                        150g
+                    </button>
+
+                    <button class="size-option" data-price="999">
+                        500g
+                    </button>
+
+                    <button class="size-option" data-price="1999">
+                        1000g
+                    </button>
+
+                </div>
+
+                <button class="detail-add-cart">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT DETAILS BELOW GALLERY -->
+
+<div class="product-extra-details">
+
+    <!-- OVERVIEW -->
+    <section class="detail-section">
+
+        <p class="products-label">01 — DISCOVER</p>
+
+        <h2>Product Overview</h2>
+
+        <p id="detailOverview">
+            Discover thoughtfully crafted plant protein by SARA,
+            made to bring plant-based nourishment into your everyday routine.
+        </p>
+
+    </section>
+
+
+    <!-- KEY BENEFITS -->
+    <section class="detail-section">
+
+        <p class="products-label">02 — WHY SARA</p>
+
+        <h2>Key Benefits</h2>
+
+        <ul id="detailBenefits">
+            <li>Plant-based protein source</li>
+            <li>Versatile for everyday use</li>
+            <li>Easy to incorporate into your routine</li>
+        </ul>
+
+    </section>
+
+
+    <!-- NUTRITION -->
+     <section class="detail-section">
+    <p class="products-label">03 — KNOW YOUR NUTRITION</p>
+    <h2>Nutritional Information</h2>
+
+    <p>Values per 100g and per 20g serving.</p>
+
+    <div id="detailNutrition"></div>
+</section>
+
+
+    <!-- INGREDIENTS -->
+    <section class="detail-section">
+    <p class="products-label">04 — WHAT'S INSIDE</p>
+    <h2>Ingredients & Allergens</h2>
+
+    <h3>Ingredients</h3>
+    <p id="detailIngredients"></p>
+
+    <h3>Allergen Information</h3>
+    <p id="detailAllergens"></p>
+</section>
+
+    <!-- PREPARATION -->
+    <section class="detail-section">
+    <p class="products-label" id="detailUsageLabel">
+        05 — MAKE IT YOUR WAY
+    </p>
+
+    <h2 id="detailUsageTitle">How to Prepare</h2>
+
+    <ul id="detailUsage"></ul>
+</section>
+</div>
+
+       
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 SARA. All rights reserved.</p>
+
+        <p>Thoughtfully crafted. Naturally nourishing.</p>
+
+    </footer>
+
+
+    <!-- CUSTOM CURSOR -->
+
+    <div class="custom-cursor" id="customCursor"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
