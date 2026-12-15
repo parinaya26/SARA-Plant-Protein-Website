@@ -1113,165 +1113,6 @@ body * {
 
 }
 
-/* ==================================
-   SARA CINEMATIC OPENING ANIMATION
-================================== */
-
-body.intro-active {
-    overflow: hidden;
-}
-
-.sara-intro {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    min-height: 100vh;
-    background: #263D30;
-    z-index: 10000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    perspective: 1200px;
-    transition: opacity 1s ease, visibility 1s ease;
-}
-
-.sara-intro.intro-finished {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-/* BRAND LETTERS */
-
-.intro-brand {
-    position: absolute;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(100px, 20vw, 230px);
-    color: #F3EFE4;
-    letter-spacing: 5px;
-    white-space: nowrap;
-}
-
-.intro-sa,
-.intro-ra {
-    display: inline-block;
-    transition: transform 1.3s cubic-bezier(.2,.8,.2,1),
-                opacity 0.8s ease;
-}
-
-.intro-sa {
-    animation: moveSA 1.5s 0.8s forwards;
-}
-
-.intro-ra {
-    animation: moveRA 1.5s 0.8s forwards;
-}
-
-@keyframes moveSA {
-    to {
-        transform: translateX(-110vw);
-        opacity: 0;
-    }
-}
-
-@keyframes moveRA {
-    to {
-        transform: translateX(110vw);
-        opacity: 0;
-    }
-}
-
-/* PRODUCT REVEAL */
-
-.intro-product {
-    position: absolute;
-    width: min(75vw, 650px);
-    z-index: 2;
-    opacity: 0;
-    transform: translateZ(-250px) scale(0.55);
-    animation: productReveal 1.5s 1.4s
-               cubic-bezier(.16,1,.3,1) forwards;
-}
-
-.intro-product img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 35px 35px rgba(0,0,0,0.3));
-}
-
-@keyframes productReveal {
-    0% {
-        opacity: 0;
-        transform: translateZ(-250px) scale(0.55);
-    }
-
-    65% {
-        opacity: 1;
-        transform: translateZ(80px) scale(1.08);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateZ(0) scale(1);
-    }
-}
-
-/* TAGLINE */
-
-.intro-tagline {
-    position: absolute;
-    bottom: 9%;
-    color: #D8CFB8;
-    font-size: 11px;
-    letter-spacing: 5px;
-    opacity: 0;
-    animation: taglineReveal 0.8s 2.7s forwards;
-    z-index: 4;
-}
-
-@keyframes taglineReveal {
-    to {
-        opacity: 1;
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-    .intro-product {
-        width: 90vw;
-    }
-
-    .intro-brand {
-        font-size: 27vw;
-    }
-
-    .intro-tagline {
-        font-size: 9px;
-        letter-spacing: 3px;
-    }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    .intro-sa,
-    .intro-ra,
-    .intro-product,
-    .intro-tagline {
-        animation-duration: 0.01ms;
-        animation-delay: 0ms;
-    }
-}
-
 
 /* =========================================
    SARA HOMEPAGE HERO OPENING ANIMATION
@@ -1308,7 +1149,7 @@ body.intro-active {
 .hero.is-animating .hero-intro-animation {
     visibility: visible;
     opacity: 1;
-    animation: heroIntroDisappear 1.2s ease-in-out 6s forwards;
+    animation: heroIntroDisappear 0.7s ease-in-out 4.5s forwards;
 }
 
 /* SARA letters */
@@ -1350,7 +1191,9 @@ body.intro-active {
 }
 
 .hero.is-animating .hero-intro-product {
-    animation: heroProductReveal 2.8s cubic-bezier(.16, 1, .3, 1) 2s forwards;
+    animation:
+        heroProductReveal 1.2s cubic-bezier(.16, 1, .3, 1) 2s forwards,
+        heroProductDisappear 0.7s ease-in-out 3.8s forwards;
 }
 
 .hero-intro-product img {
@@ -1363,7 +1206,7 @@ body.intro-active {
     );
 }
 
-/* Tagline */
+/* Tagline - synchronized with product */
 
 .hero-intro-tagline {
     position: absolute;
@@ -1375,7 +1218,9 @@ body.intro-active {
 }
 
 .hero.is-animating .hero-intro-tagline {
-    animation: heroTaglineReveal 1s ease-in-out 4.5s forwards;
+    animation:
+        heroTaglineReveal 0.6s ease-in-out 2.8s forwards,
+        heroTaglineDisappear 0.7s ease-in-out 3.8s forwards;
 }
 
 /* Letter movement */
@@ -1423,11 +1268,37 @@ body.intro-active {
     }
 }
 
+/* Smooth product disappearance */
+
+@keyframes heroProductDisappear {
+    to {
+        opacity: 0;
+        transform: scale(0.92);
+        visibility: hidden;
+    }
+}
+
 /* Tagline reveal */
 
 @keyframes heroTaglineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
     to {
         opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tagline disappearance */
+
+@keyframes heroTaglineDisappear {
+    to {
+        opacity: 0;
+        transform: translateY(-5px);
+        visibility: hidden;
     }
 }
 
@@ -1449,7 +1320,7 @@ body.intro-active {
 
 .hero.is-animating .hero-content,
 .hero.is-animating .hero-image-visual {
-    animation: actualHeroReveal 1.2s ease-in-out 6s forwards;
+    animation: actualHeroReveal 0.8s ease-in-out 4.5s forwards;
 }
 
 @keyframes actualHeroReveal {
@@ -1459,42 +1330,221 @@ body.intro-active {
 }
 
 
+/* =========================================
+   SARA HOMEPAGE HERO OPENING ANIMATION
+========================================= */
 
-/* =================================
-   SARA HERO SCROLL REPLAY CONTROLLER
-================================= */
+.hero {
+    min-height: calc(100vh - 85px);
+    overflow: hidden;
+}
 
-document.addEventListener("DOMContentLoaded", function () {
+/* Animation layer */
 
-    const hero = document.querySelector(".hero");
+.hero-intro-animation {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        120deg,
+        #D8CFB8,
+        #E8E4D6,
+        #BBC7AD
+    );
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
 
-    if (!hero) return;
+/* Show animation when hero is active */
 
-    const observer = new IntersectionObserver(function (entries) {
+.hero.is-animating .hero-intro-animation {
+    visibility: visible;
+    opacity: 1;
+    animation: heroIntroDisappear 0.7s ease-in-out 4.5s forwards;
+}
 
-        entries.forEach(function (entry) {
+/* SARA letters */
 
-            if (entry.isIntersecting) {
+.hero-intro-brand {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(120px, 22vw, 260px);
+    color: #263D30;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    z-index: 3;
+}
 
-                // Replay the animation
-                hero.classList.add("is-animating");
+.hero-intro-sa,
+.hero-intro-ra {
+    display: inline-block;
+}
 
-            } else {
+.hero.is-animating .hero-intro-sa {
+    animation: heroMoveLeft 2.4s cubic-bezier(.65, 0, .35, 1) 1s forwards;
+}
 
-                // Reset animation after leaving the hero
-                hero.classList.remove("is-animating");
+.hero.is-animating .hero-intro-ra {
+    animation: heroMoveRight 2.4s cubic-bezier(.65, 0, .35, 1) 1s forwards;
+}
 
-            }
+/* Product reveal */
 
-        });
+.hero-intro-product {
+    position: absolute;
+    width: min(75%, 650px);
+    opacity: 0;
+    transform: scale(0.55) translateY(35px);
+    z-index: 2;
+}
 
-    }, {
-        threshold: 0.35
-    });
+.hero.is-animating .hero-intro-product {
+    animation:
+        heroProductReveal 1.2s cubic-bezier(.16, 1, .3, 1) 2s forwards,
+        heroProductDisappear 0.7s ease-in-out 3.8s forwards;
+}
 
-    observer.observe(hero);
+.hero-intro-product img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    filter: drop-shadow(
+        0 30px 25px rgba(38,61,48,0.22)
+    );
+}
 
-});
+/* Tagline - synchronized with product */
+
+.hero-intro-tagline {
+    position: absolute;
+    bottom: 9%;
+    color: #526B50;
+    font-size: 10px;
+    letter-spacing: 4px;
+    opacity: 0;
+}
+
+.hero.is-animating .hero-intro-tagline {
+    animation:
+        heroTaglineReveal 0.6s ease-in-out 2.8s forwards,
+        heroTaglineDisappear 0.7s ease-in-out 3.8s forwards;
+}
+
+/* Letter movement */
+
+@keyframes heroMoveLeft {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(-110vw);
+        opacity: 0;
+    }
+}
+
+@keyframes heroMoveRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(110vw);
+        opacity: 0;
+    }
+}
+
+/* 3D product reveal */
+
+@keyframes heroProductReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(35px);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.08) translateY(-8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Smooth product disappearance */
+
+@keyframes heroProductDisappear {
+    to {
+        opacity: 0;
+        transform: scale(0.92);
+        visibility: hidden;
+    }
+}
+
+/* Tagline reveal */
+
+@keyframes heroTaglineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tagline disappearance */
+
+@keyframes heroTaglineDisappear {
+    to {
+        opacity: 0;
+        transform: translateY(-5px);
+        visibility: hidden;
+    }
+}
+
+/* Fade out opening layer */
+
+@keyframes heroIntroDisappear {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Reveal normal homepage content */
+
+.hero-content,
+.hero-image-visual {
+    opacity: 0;
+}
+
+.hero.is-animating .hero-content,
+.hero.is-animating .hero-image-visual {
+    animation: actualHeroReveal 0.8s ease-in-out 4.5s forwards;
+}
+
+@keyframes actualHeroReveal {
+    to {
+        opacity: 1;
+    }
+}
+
 
 
 /* =================================
